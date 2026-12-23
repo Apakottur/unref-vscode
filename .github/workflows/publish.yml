@@ -1,0 +1,66 @@
+name: Publish
+
+# Publishes the version in package.json to the Marketplace. An update of unref starts it, and a release of the extension
+# alone is started by hand.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    environment: marketplace
+    permissions:
+      contents: read
+      # Required for the Trusted Publishing of the Marketplace (OIDC), so no token is stored.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install the dependencies
+        run: bun install --frozen-lockfile
+
+      # Each package has the unref of its platform. uv installs that of Windows in `bin` too, as it runs on Linux.
+      - name: Package the extension
+        run: |
+          mkdir packages
+          while read -r target platform; do
+            rm -rf .venv
+            uv sync --locked --no-dev --python-platform "$platform"
+            if [[ $target == win32-* ]]; then
+              mkdir .venv/Scripts
+              mv .venv/bin/unref.exe .venv/Scripts/
+            fi
+            bun run package --target "$target" --out "packages/$target.vsix"
+          done <<'EOT'
+          linux-x64 x86_64-unknown-linux-gnu
+          linux-arm64 aarch64-unknown-linux-gnu
+          alpine-x64 x86_64-unknown-linux-musl
+          alpine-arm64 aarch64-unknown-linux-musl
+          darwin-x64 x86_64-apple-darwin
+          darwin-arm64 aarch64-apple-darwin
+          win32-x64 x86_64-pc-windows-msvc
+          win32-arm64 aarch64-pc-windows-msvc
+          EOT
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: packages
+
+      # A platform that is already published is skipped, so a run that failed halfway can be run again.
+      - name: Publish to the Marketplace
+        run: bunx vsce publish --oidc --skip-duplicate --packagePath packages/*.vsix

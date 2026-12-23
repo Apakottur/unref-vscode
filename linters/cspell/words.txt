@@ -1,6 +1,7 @@
 Apakottur
 artipacked
 bunx
+msvc
 prek
 PVSC
 pyproject
