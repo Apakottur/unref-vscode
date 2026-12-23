@@ -42,6 +42,12 @@
     "configuration": {
       "title": "unref",
       "properties": {
+        "unref.configuration": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Path of a configuration file to use instead of pyproject.toml."
+        },
         "unref.importStrategy": {
           "type": "string",
           "enum": ["fromEnvironment", "useBundled"],
