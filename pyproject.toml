@@ -1,11 +1,12 @@
-# The unref that comes with the extension.
+[dependency-groups]
+dev = ["prek==0.6.1"]
+
 [project]
 name = "unref-vscode"
 version = "0.1.0"
 requires-python = ">=3.15"
-dependencies = [
-  "unref",
-]
+# The unref that comes with the extension.
+dependencies = ["unref"]
 
 [tool.uv.sources]
 # Built from the source until a release has `unref server`.

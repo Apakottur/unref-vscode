@@ -76,7 +76,6 @@
   },
   "scripts": {
     "build": "bun build src/extension.ts --outdir dist --target node --format cjs --external vscode",
-    "check": "biome check --error-on-warnings && tsc",
     "package": "bun run build --minify && vsce package --no-dependencies"
   },
   "devDependencies": {

@@ -25,7 +25,7 @@ Install [Bun](https://bun.sh/), [uv](https://docs.astral.sh/uv/), Node.js and Ru
 ```shell
 bun install
 uv sync
-bun run check
+uv run prek run -a
 ```
 
 To try the extension, open this directory in VS Code and press F5.
