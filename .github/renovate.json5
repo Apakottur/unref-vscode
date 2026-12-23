@@ -9,7 +9,7 @@
   reviewers: ["Apakottur"],
   // A release that is a few days old has had time to be yanked or reported as malicious.
   minimumReleaseAge: "7 days",
-  enabledManagers: ["github-actions", "npm"],
+  enabledManagers: ["bun", "custom.regex", "github-actions", "pep621"],
   packageRules: [
     {
       // Runners stay on ubuntu-latest.
@@ -23,6 +23,21 @@
       groupSlug: "all",
       matchPackageNames: ["*"],
       separateMajorMinor: false,
+    },
+    {
+      // The oldest VS Code that the extension supports, and its types.
+      matchPackageNames: ["vscode", "@types/vscode"],
+      enabled: false,
+    },
+  ],
+  customManagers: [
+    {
+      // The repositories of prek.toml, which the pre-commit manager does not read.
+      customType: "regex",
+      managerFilePatterns: ["/^prek\\.toml$/"],
+      matchStrings: ['repo = "https://github\\.com/(?<depName>[^"]+?)(\\.git)?"\\s+rev = "(?<currentValue>[^"]+)"'],
+      datasourceTemplate: "github-tags",
+      depTypeTemplate: "prek",
     },
   ],
 }

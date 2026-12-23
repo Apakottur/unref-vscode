@@ -1,6 +1,15 @@
-# unref-vscode
+# unref for Visual Studio Code
 
-A Visual Studio Code extension for [unref](https://github.com/Apakottur/unref), an extremely fast Python dead code
-finder.
+Shows the unused Python code that [unref](https://github.com/Apakottur/unref) finds in your project.
 
-The extension is in development and is not published yet.
+## Development
+
+Install [Bun](https://bun.sh/), [uv](https://docs.astral.sh/uv/) and Node.js, then:
+
+```shell
+bun install
+uv sync
+uv run prek run -a
+```
+
+To try the extension, open this directory in VS Code and press F5.

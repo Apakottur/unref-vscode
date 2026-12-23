@@ -1,0 +1,13 @@
+Apakottur
+bunx
+prek
+PVSC
+pyproject
+pyvenv
+renovatebot
+Rozantsev
+taplo
+unref
+venv
+Yossi
+zizmor
