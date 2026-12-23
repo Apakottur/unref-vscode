@@ -20,7 +20,7 @@ Set `unref.importStrategy` to `useBundled` to skip 2 and 3. In a workspace that 
 
 ## Development
 
-Install [Bun](https://bun.sh/), [uv](https://docs.astral.sh/uv/), Node.js and Rust, then:
+Install [Bun](https://bun.sh/), [uv](https://docs.astral.sh/uv/) and Node.js, then:
 
 ```shell
 bun install

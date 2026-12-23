@@ -22,8 +22,19 @@ wheels = [
 
 [[package]]
 name = "unref"
-version = "0.8.0"
-source = { git = "https://github.com/Apakottur/unref?rev=5f617da6ee21d129ff3a72890ef7bf1a7f539215#5f617da6ee21d129ff3a72890ef7bf1a7f539215" }
+version = "0.9.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1c/2c/3f60595e4ef66059978729016fdf5aee06477205a6105ad8699c3ba265e9/unref-0.9.0.tar.gz", hash = "sha256:cf05e0b1dac836b60e9f9df61a289ecaf9f3bb6e5229efdb46d38cd7d1b6effd", size = 415694, upload-time = "2026-12-23T15:14:57.063Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/57/26/d8fdb0fded4769b5316795b7120c547879482df2f23c67af3b4a9a20e33a/unref-0.9.0-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:a1388d795b393b565d82f98c9c7ca1cd2a20a3e63fd4eba8619671a4513ac6b7", size = 3599336, upload-time = "2026-12-23T15:14:46.837Z" },
+    { url = "https://files.pythonhosted.org/packages/63/5f/6e1073887d2eb0d3f2d3819b9af80c7ee5f7819349a19b0ff183a91a7278/unref-0.9.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:6895d6eb72ff083e640147a17c9ea28cd1287ff7507a107879e4fad6f5d8744f", size = 3387587, upload-time = "2026-12-23T15:14:48.178Z" },
+    { url = "https://files.pythonhosted.org/packages/99/34/faeab336d7267cbfff8b14822f95a57b5dba032f66bbd214710d89c582ca/unref-0.9.0-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:41413319bbda21d2cd85ed591da6395fa90c950aaa154efa5a159362adfc7e4e", size = 3660159, upload-time = "2026-12-23T15:14:49.438Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/1b/3451aea99fbcafe4493a88373aec63ad4272efa6b7b76ad9ce8bcf31ed0e/unref-0.9.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:73c763252c9e12017789889c141c4320a23a93a8d9476893aa75af371fcee391", size = 3669587, upload-time = "2026-12-23T15:14:51.09Z" },
+    { url = "https://files.pythonhosted.org/packages/83/60/1392e68ca70072ae857e65e59feb3cac2fd9ba53105e29eaee4312ee66e8/unref-0.9.0-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:bb0d5eae10217fb992f42a2e3e36c3ffb9f85e53654d2687679728362c527614", size = 3502146, upload-time = "2026-12-23T15:14:52.304Z" },
+    { url = "https://files.pythonhosted.org/packages/72/72/997a70821c24ba40adcea8e226c5ad60efdbcac2ef6b4abff3008281460c/unref-0.9.0-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:46cdc65580640594f76b25ae8e2cf831bd463543179cf907c2b8a109cdfe7553", size = 3748097, upload-time = "2026-12-23T15:14:53.487Z" },
+    { url = "https://files.pythonhosted.org/packages/be/55/cf8e386c52f8df24a7bf4b429f5a5addd7c781be5e2e0daca8ea36ea50d7/unref-0.9.0-py3-none-win_amd64.whl", hash = "sha256:33b45781577be8ca304d46e55a9113fe02ee047fcf23157d1bea2b66301d7bda", size = 3741385, upload-time = "2026-12-23T15:14:54.639Z" },
+    { url = "https://files.pythonhosted.org/packages/33/d6/c524b9ffbb56197c85fb0ecffb87d4b5691be666dfa219e42dd69437aa14/unref-0.9.0-py3-none-win_arm64.whl", hash = "sha256:0aa99e8bbf2a3a3e11355fb45b98cdc925a95b9d11e160b8117b41c5e6a0aa12", size = 3529007, upload-time = "2026-12-23T15:14:55.971Z" },
+]
 
 [[package]]
 name = "unref-vscode"
@@ -39,7 +50,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "unref", git = "https://github.com/Apakottur/unref?rev=5f617da6ee21d129ff3a72890ef7bf1a7f539215" }]
+requires-dist = [{ name = "unref", specifier = "==0.9.0" }]
 
 [package.metadata.requires-dev]
 dev = [{ name = "prek", specifier = "==0.6.1" }]
