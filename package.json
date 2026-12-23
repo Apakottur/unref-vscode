@@ -1,19 +1,16 @@
 {
   "name": "unref",
   "displayName": "unref",
-  "description": "Find unused Python code with unref, an extremely fast Python dead code finder.",
+  "description": "Find unused Python code with unref.",
   "version": "0.1.0",
   "publisher": "Apakottur",
   "license": "MIT",
   "private": true,
-  "homepage": "https://github.com/Apakottur/unref-vscode",
   "repository": {
     "type": "git",
     "url": "https://github.com/Apakottur/unref-vscode.git"
   },
-  "bugs": "https://github.com/Apakottur/unref-vscode/issues",
   "categories": ["Programming Languages", "Linters"],
-  "keywords": ["python", "dead code", "unused code", "unref"],
   "packageManager": "bun@1.4.4",
   "engines": {
     "vscode": "^1.91.0"
@@ -24,13 +21,10 @@
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
-      "description": "Only the unref that comes with the extension runs until the workspace is trusted.",
+      "description": "Only the bundled unref runs until the workspace is trusted.",
       "restrictedConfigurations": ["unref.path", "unref.interpreter", "unref.importStrategy"]
     },
-    "virtualWorkspaces": {
-      "supported": false,
-      "description": "unref reads the files of the project from the disk."
-    }
+    "virtualWorkspaces": false
   },
   "contributes": {
     "commands": [
@@ -52,24 +46,24 @@
           "type": "string",
           "enum": ["fromEnvironment", "useBundled"],
           "enumDescriptions": [
-            "Use the unref of the project's Python environment, or else the one on the PATH, or else the one that comes with the extension.",
-            "Always use the unref that comes with the extension."
+            "Use the project's unref, or else the bundled one.",
+            "Always use the bundled unref."
           ],
           "default": "fromEnvironment",
           "scope": "resource",
-          "markdownDescription": "Which unref to run. `#unref.path#` takes precedence."
+          "description": "Which unref to run, if no path is set."
         },
         "unref.path": {
           "type": "string",
           "default": "",
           "scope": "resource",
-          "markdownDescription": "The path of the unref executable to run. A relative path starts at the workspace folder."
+          "description": "Path of the unref executable to run."
         },
         "unref.interpreter": {
           "type": "string",
           "default": "",
           "scope": "resource",
-          "markdownDescription": "The Python environment of the project: the path of its directory or of its interpreter. A relative path starts at the workspace folder. By default, it is the one selected in the Python extension, or else the `.venv` of the workspace folder."
+          "description": "Path of the project's Python environment or interpreter. Found automatically by default."
         }
       }
     }
