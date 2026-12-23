@@ -9,7 +9,7 @@
   reviewers: ["Apakottur"],
   // A release that is a few days old has had time to be yanked or reported as malicious.
   minimumReleaseAge: "7 days",
-  enabledManagers: ["github-actions", "npm"],
+  enabledManagers: ["bun", "github-actions", "pip_requirements"],
   packageRules: [
     {
       // Runners stay on ubuntu-latest.
@@ -23,6 +23,11 @@
       groupSlug: "all",
       matchPackageNames: ["*"],
       separateMajorMinor: false,
+    },
+    {
+      // The oldest VS Code that the extension supports, and its types.
+      matchPackageNames: ["vscode", "@types/vscode"],
+      enabled: false,
     },
   ],
 }

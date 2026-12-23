@@ -1,0 +1,97 @@
+{
+  "name": "unref",
+  "displayName": "unref",
+  "description": "Find unused Python code with unref, an extremely fast Python dead code finder.",
+  "version": "0.1.0",
+  "publisher": "Apakottur",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/Apakottur/unref-vscode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Apakottur/unref-vscode.git"
+  },
+  "bugs": "https://github.com/Apakottur/unref-vscode/issues",
+  "categories": ["Programming Languages", "Linters"],
+  "keywords": ["python", "dead code", "unused code", "unref"],
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "main": "./dist/extension.js",
+  "extensionKind": ["workspace"],
+  "activationEvents": ["onLanguage:python", "workspaceContains:**/*.py"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Only the unref that comes with the extension runs until the workspace is trusted.",
+      "restrictedConfigurations": ["unref.path", "unref.interpreter", "unref.importStrategy"]
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "unref reads the files of the project from the disk."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "unref.restart",
+        "category": "unref",
+        "title": "Restart Server"
+      },
+      {
+        "command": "unref.showLogs",
+        "category": "unref",
+        "title": "Show Logs"
+      }
+    ],
+    "configuration": {
+      "title": "unref",
+      "properties": {
+        "unref.importStrategy": {
+          "type": "string",
+          "enum": ["fromEnvironment", "useBundled"],
+          "enumDescriptions": [
+            "Use the unref of the project's Python environment, or else the one on the PATH, or else the one that comes with the extension.",
+            "Always use the unref that comes with the extension."
+          ],
+          "default": "fromEnvironment",
+          "scope": "resource",
+          "markdownDescription": "Which unref to run. `#unref.path#` takes precedence."
+        },
+        "unref.path": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "The path of the unref executable to run. A relative path starts at the workspace folder."
+        },
+        "unref.interpreter": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "The Python environment of the project: the path of its directory or of its interpreter. A relative path starts at the workspace folder. By default, it is the one selected in the Python extension, or else the `.venv` of the workspace folder."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "bun build src/extension.ts --outdir dist --target node --format cjs --external vscode",
+    "bundle": "uv pip install --quiet --no-deps --target bundled --python 3.14 --requirement requirements.txt",
+    "check": "biome check --error-on-warnings && tsc",
+    "package": "bun run build --minify && vsce package --no-dependencies",
+    "test": "bun test src",
+    "test:vscode": "bun run build && bun build test/index.ts --outdir dist/test --target node --format cjs --external vscode && node test/run.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/bun": "1.4.5",
+    "@types/node": "26.6.12",
+    "@types/vscode": "1.91.0",
+    "@vscode/python-environments": "1.4.0",
+    "@vscode/python-extension": "1.0.6",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "typescript": "7.0.2",
+    "vscode-languageclient": "12.0.0"
+  }
+}
