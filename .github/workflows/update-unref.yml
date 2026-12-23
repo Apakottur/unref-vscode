@@ -41,7 +41,7 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          sed -i -E "s/unref==[0-9.]+/unref==$VERSION/" pyproject.toml
+          sed -i -E "s/unref==[0-9.]+/unref==$VERSION/" pyproject.toml README.md
           until uv lock --refresh-package unref; do
             sleep 15
           done
