@@ -1,0 +1,19 @@
+version = 1
+revision = 5
+requires-python = ">=3.15"
+
+[[package]]
+name = "unref"
+version = "0.8.0"
+source = { git = "https://github.com/Apakottur/unref?rev=5f617da6ee21d129ff3a72890ef7bf1a7f539215#5f617da6ee21d129ff3a72890ef7bf1a7f539215" }
+
+[[package]]
+name = "unref-vscode"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "unref" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "unref", git = "https://github.com/Apakottur/unref?rev=5f617da6ee21d129ff3a72890ef7bf1a7f539215" }]

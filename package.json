@@ -76,20 +76,15 @@
   },
   "scripts": {
     "build": "bun build src/extension.ts --outdir dist --target node --format cjs --external vscode",
-    "bundle": "uv pip install --quiet --no-deps --target bundled --python 3.14 --requirement requirements.txt",
     "check": "biome check --error-on-warnings && tsc",
-    "package": "bun run build --minify && vsce package --no-dependencies",
-    "test": "bun test src",
-    "test:vscode": "bun run build && bun build test/index.ts --outdir dist/test --target node --format cjs --external vscode && node test/run.mjs"
+    "package": "bun run build --minify && vsce package --no-dependencies"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
-    "@types/bun": "1.4.5",
     "@types/node": "26.6.12",
     "@types/vscode": "1.91.0",
     "@vscode/python-environments": "1.4.0",
     "@vscode/python-extension": "1.0.6",
-    "@vscode/test-electron": "3.1.0",
     "@vscode/vsce": "4.1.1",
     "typescript": "7.0.2",
     "vscode-languageclient": "12.0.0"

@@ -3,4 +3,5 @@
 !README.md
 !LICENSE
 !dist/extension.js
-!bundled/bin/**
+!.venv/bin/unref
+!.venv/Scripts/unref.exe

@@ -9,7 +9,7 @@
   reviewers: ["Apakottur"],
   // A release that is a few days old has had time to be yanked or reported as malicious.
   minimumReleaseAge: "7 days",
-  enabledManagers: ["bun", "github-actions", "pip_requirements"],
+  enabledManagers: ["bun", "github-actions", "pep621"],
   packageRules: [
     {
       // Runners stay on ubuntu-latest.

@@ -1,4 +1,0 @@
-[install]
-exact = true
-# A release that is a few days old has had time to be yanked or reported as malicious.
-minimumReleaseAge = 604800

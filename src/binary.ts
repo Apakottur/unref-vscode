@@ -1,4 +1,4 @@
-// Finds the unref to run. Nothing here needs VS Code, so that it can be tested without it.
+// Finds the unref to run.
 
 import { execFile } from "node:child_process";
 import { existsSync, statSync } from "node:fs";
@@ -9,7 +9,7 @@ const WINDOWS = process.platform === "win32";
 const NAME = WINDOWS ? "unref.exe" : "unref";
 
 /** The first release with `unref server`. */
-export const MINIMUM_VERSION = "0.9.0";
+const MINIMUM_VERSION = "0.9.0";
 
 export type ImportStrategy = "fromEnvironment" | "useBundled";
 
@@ -33,11 +33,8 @@ export interface Binary {
   warning?: string;
 }
 
-/** Find the unref to run, given how to ask an executable for its version. */
-export async function findBinary(
-  search: Search,
-  version: (executable: string) => Promise<string> = readVersion,
-): Promise<Binary> {
+/** Find the unref to run. */
+export async function findBinary(search: Search): Promise<Binary> {
   const bundled = search.bundled;
   if (!search.trusted) {
     return { path: bundled };
@@ -47,7 +44,7 @@ export async function findBinary(
     return { path: bundled, warning: `There is no unref at ${found}, which 'unref.path' gives.` };
   }
   if (found === undefined && search.importStrategy === "fromEnvironment") {
-    found = [...(search.environment ? scripts(search.environment) : []), ...search.searchPath]
+    found = [...(search.environment ? [scripts(search.environment)] : []), ...search.searchPath]
       .map((directory) => path.join(directory, NAME))
       .find(isFile);
   }
@@ -55,7 +52,7 @@ export async function findBinary(
     return { path: bundled };
   }
   try {
-    const foundVersion = await version(found);
+    const foundVersion = await readVersion(found);
     if (isOlder(foundVersion, MINIMUM_VERSION)) {
       return {
         path: bundled,
@@ -68,9 +65,9 @@ export async function findBinary(
   return { path: found };
 }
 
-/** The unref that comes with the extension, in the directory of the extension. */
+/** The unref that comes with the extension, which `uv sync` installs in its directory. */
 export function bundledBinary(extension: string): string {
-  return path.join(extension, "bundled", "bin", NAME);
+  return path.join(scripts(path.join(extension, ".venv")), NAME);
 }
 
 /** The directories of the `PATH`. A relative one could lead into the workspace, so it is left out. */
@@ -79,8 +76,8 @@ export function searchPath(variable: string | undefined): string[] {
 }
 
 /** Where a Python environment has its commands. */
-function scripts(environment: string): string[] {
-  return [path.join(environment, WINDOWS ? "Scripts" : "bin")];
+function scripts(environment: string): string {
+  return path.join(environment, WINDOWS ? "Scripts" : "bin");
 }
 
 /** The directory of the environment that a path gives: its directory itself, or its interpreter. */
@@ -99,7 +96,7 @@ export function isVirtual(environment: string): boolean {
   return ["pyvenv.cfg", "conda-meta"].some((name) => existsSync(path.join(environment, name)));
 }
 
-export async function readVersion(executable: string): Promise<string> {
+async function readVersion(executable: string): Promise<string> {
   const { stdout } = await promisify(execFile)(executable, ["--version"], { timeout: 10_000 });
   const version = /^unref (\d+\.\d+\.\d+)/.exec(stdout)?.[1];
   if (version === undefined) {

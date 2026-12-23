@@ -1,0 +1,12 @@
+# The unref that comes with the extension.
+[project]
+name = "unref-vscode"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+  "unref",
+]
+
+[tool.uv.sources]
+# Built from the source until a release has `unref server`.
+unref = { git = "https://github.com/Apakottur/unref", rev = "5f617da6ee21d129ff3a72890ef7bf1a7f539215" }

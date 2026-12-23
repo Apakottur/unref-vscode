@@ -1,6 +1,4 @@
 node_modules/
 dist/
-bundled/
-.vscode-test/
+.venv/
 *.vsix
-.unref_cache/
