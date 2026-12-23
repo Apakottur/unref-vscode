@@ -1,0 +1,54 @@
+name: Update unref
+
+# Sets the unref that comes with the extension. The release of unref starts it.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version of unref, such as 1.2.3
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: update-unref
+
+jobs:
+  update:
+    name: Update unref
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          # Required to push the commit.
+          persist-credentials: true # zizmor: ignore[artipacked]
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      # PyPI's index is cached for up to 10 minutes, so it can miss a new release.
+      - name: Set the version
+        timeout-minutes: 15
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          sed -i -E "s/unref==[0-9.]+/unref==$VERSION/" pyproject.toml
+          until uv lock --refresh-package unref; do
+            sleep 15
+          done
+
+      - name: Push to main
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if git diff --quiet; then
+            echo "The version is already set."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update unref to $VERSION"
+          git push origin main
