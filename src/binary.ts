@@ -8,8 +8,8 @@ import { promisify } from "node:util";
 const WINDOWS = process.platform === "win32";
 const NAME = WINDOWS ? "unref.exe" : "unref";
 
-/** The first release with `unref server`. */
-const MINIMUM_VERSION = "0.9.0";
+/** The first release with `unref server --config`. */
+const MINIMUM_VERSION = "0.9.1";
 
 export type ImportStrategy = "fromEnvironment" | "useBundled";
 

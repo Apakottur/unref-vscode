@@ -19,6 +19,8 @@ import type { Python } from "./python";
 interface Launch {
   binary: Binary;
   environment: string | undefined;
+  /** The `unref.configuration` setting, as an absolute path. */
+  configuration: string | undefined;
 }
 
 /**
@@ -77,7 +79,8 @@ export class FolderServer {
       searchPath: searchPath(process.env.PATH),
       bundled: bundledBinary(this.extension),
     });
-    return { binary, environment };
+    const configuration = this.absolute(settings.get<string>("configuration"));
+    return { binary, environment, configuration };
   }
 
   /** The Python environment of the folder: the one of the settings, the selected one, or its `.venv`. */
@@ -97,7 +100,7 @@ export class FolderServer {
     return selected;
   }
 
-  private async startClient({ binary, environment }: Launch): Promise<void> {
+  private async startClient({ binary, environment, configuration }: Launch): Promise<void> {
     if (binary.warning) {
       this.log.warn(`${this.folder.name}: ${binary.warning}`);
       this.showLogs("warning", `${binary.warning} The one of the extension runs instead.`);
@@ -112,7 +115,7 @@ export class FolderServer {
       "unref",
       {
         command: binary.path,
-        args: ["server"],
+        args: ["server", ...(configuration ? ["--config", configuration] : [])],
         options: { cwd: this.folder.uri.fsPath, env: { ...process.env, ...active } },
       },
       {
