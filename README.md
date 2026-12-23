@@ -17,3 +17,5 @@ your project. These are the settings of the extension:
 | `unref.importStrategy` | `fromEnvironment` runs your project's unref, or else the bundled one. `useBundled` always runs the bundled one. |
 | `unref.interpreter` | Path of your project's Python environment or interpreter. Found automatically by default. |
 | `unref.path` | Path of the unref executable to run. |
+
+To work on the extension, see [CONTRIBUTING.md](CONTRIBUTING.md).
