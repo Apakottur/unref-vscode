@@ -2,7 +2,7 @@
   "name": "unref",
   "displayName": "unref",
   "description": "Find unused Python code with unref.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "Apakottur",
   "license": "MIT",
   "private": true,

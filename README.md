@@ -3,7 +3,7 @@
 Finds unused Python code with [unref](https://github.com/Apakottur/unref). It is faded in the editor and listed in the
 Problems panel. The whole project is checked again each time a file is saved.
 
-Install the extension and open a Python project. The extension comes with `unref==0.9.0`. If your project has its own
+Install the extension and open a Python project. The extension comes with `unref==0.9.1`. If your project has its own
 unref, that one runs instead.
 
 ## Configuration
