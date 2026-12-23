@@ -68,8 +68,16 @@ jobs:
           path: bundled
           key: bundled-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('requirements.txt') }}
 
+      # Ruff's repository, which unref builds from, has paths that are longer than Windows allows by default.
+      - name: Allow long paths in git on Windows
+        if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
+
       - name: Bundle unref
         if: steps.bundled.outputs.cache-hit != 'true'
+        env:
+          # The git command line, unlike Cargo itself, can check out the long paths.
+          CARGO_NET_GIT_FETCH_WITH_CLI: "true"
         run: bun run bundle
 
       - name: Save the bundled unref
