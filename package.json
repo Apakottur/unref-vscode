@@ -11,7 +11,7 @@
     "url": "https://github.com/Apakottur/unref-vscode.git"
   },
   "categories": ["Programming Languages", "Linters"],
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "engines": {
     "vscode": "^1.91.0"
   },
@@ -85,7 +85,7 @@
     "@vscode/python-environments": "1.4.0",
     "@vscode/python-extension": "1.0.6",
     "@vscode/vsce": "4.1.1",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vscode-languageclient": "12.0.0"
   }
 }
